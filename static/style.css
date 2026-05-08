@@ -1,0 +1,268 @@
+/* =========================
+   GLOBAL
+========================= */
+
+body {
+    margin: 0;
+    font-family: "Raleway", sans-serif;
+    background: #cae4e9;
+}
+
+/* =========================
+   SOCIAL BUTTONS
+========================= */
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    margin: 6px 0;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.linkedin-btn {
+    background: #0A66C2;
+    color: white;
+}
+
+.github-btn {
+    background: #333;
+    color: white;
+}
+
+.social-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    opacity: 0.95;
+}
+
+/* =========================
+   PROJECT GRID FIX (IMPORTANT)
+========================= */
+
+/* make all columns equal height */
+.w3-row-padding {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.w3-third {
+    display: flex;
+}
+
+/* =========================
+   PROJECT CARDS
+========================= */
+
+.card {
+    background: #93cbd6;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* FIX IMAGE SIZE (KEY FIX) */
+.card img {
+    width: 100% !important;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+/* content fills equal space */
+.card .w3-container {
+    flex-grow: 1;
+}
+/* ==============
+Work experience
+================ */
+
+
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* SKILLS TIMELINE STARTS */
+.skills-timeline {
+    position: relative;
+    max-width: 900px;
+    margin: auto;
+    padding: 20px 0;
+}
+
+.skills-timeline::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background: #0c5dad;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+}
+
+.skill-item {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+}
+
+.skill-item.left {
+    left: 0;
+}
+
+.skill-item.right {
+    left: 50%;
+}
+
+.skill-content {
+    padding: 15px 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    font-weight: 500;
+}
+
+.skill-item.left .skill-content {
+    text-align: right;
+}
+
+.skill-item.right .skill-content {
+    text-align: left;
+}
+
+/* CIRCLES */
+.skill-item::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    right: -9px;
+    background: #0d253d;
+    border-radius: 50%;
+    top: 20px;
+    z-index: 1;
+}
+
+.skill-item.right::after {
+    left: -9px;
+}
+
+/* DARK MODE SUPPORT */
+.dark-mode .skill-content {
+    background: #2a2a2a;
+    color: white;
+}
+/* SKILLS TIMELINE ENDS*/
+
+
+/* =========================
+   EDUCATION SECTION (STYLISH)
+========================= */
+
+.edu-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.edu-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 18px 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border-left: 5px solid #05070a;
+}
+
+.edu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    border-left: 5px solid #333;
+}
+
+.edu-year {
+    min-width: 140px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #0c1b2b, #58969e);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    margin-right: 20px;
+}
+
+.edu-content h4 {
+    margin: 0;
+    color: #222;
+}
+
+.edu-content p {
+    margin: 5px 0 0;
+    color: #666;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.w3-grey {
+    background: #61979e !important;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    .w3-row-padding {
+        flex-direction: column;
+    }
+
+    .w3-third {
+        width: 100%;
+    }
+
+    .edu-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .edu-year {
+        margin-bottom: 10px;
+        margin-right: 0;
+    }
+}

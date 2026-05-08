@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Farzana Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+/* DARK MODE */
+.dark-mode {
+    background: #121212 !important;
+    color: #ffffff !important;
+}
+
+.dark-mode .w3-white {
+    background: #1e1e1e !important;
+    color: white !important;
+}
+
+.dark-mode .card {
+    background: #2a2a2a !important;
+    color: white !important;
+}
+
+/* BUTTONS */
+.action-btn {
+    display: inline-block;
+    padding: 10px 14px;
+    margin: 6px 0;
+    border-radius: 30px;
+    background: #0A66C2;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.action-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.email-btn {
+    background: #333;
+}
+</style>
+</head>
+
+<body class="w3-content" style="max-width:1600px">
+
+<!-- DARK MODE TOGGLE -->
+<button onclick="toggleDarkMode()" 
+style="position:fixed;top:15px;right:15px;z-index:999;
+padding:10px 15px;border:none;border-radius:20px;
+background:#333;color:white;cursor:pointer;">
+🌙 Toggle Dark Mode
+</button>
+
+<!-- SIDEBAR -->
+<nav class="w3-sidebar w3-white w3-collapse w3-animate-left" style="width:300px;">
+
+<div class="w3-container" style="padding-top:20px; text-align:center;">
+
+    <h3><b>My Portfolio</b></h3>
+
+    <img src="{{ url_for('static', filename='Tarin.jpeg') }}"
+         style="width:150px;height:150px;border-radius:50%;object-fit:cover;">
+    
+    <h4><b>Farzana Islam</b></h4>
+    <p class="w3-text-grey">Software Developer | AI Enthusiast</p>
+</div>
+
+<div class="w3-bar-block">
+    <a href="#portfolio" class="w3-bar-item w3-button">Portfolio</a>
+    <a href="#about" class="w3-bar-item w3-button">About</a>
+    <a href="#experience" class="w3-bar-item w3-button">Work Experience</a>
+    <a href="#education" class="w3-bar-item w3-button">Education</a>
+    <a href="#contact" class="w3-bar-item w3-button">Contact</a>
+    <a href="#skills" class="w3-bar-item w3-button">Skills</a>
+</div>
+
+<!-- SOCIAL -->
+<div class="w3-container" style="margin-top:20px;">
+
+    <a href="https://www.linkedin.com/in/farzana-islam-tarin"
+       target="_blank"
+       class="social-btn linkedin-btn">
+        <i class="fa fa-linkedin"></i> LinkedIn
+    </a>
+
+    <br>
+
+    <a href="https://github.com/Tarin1222"
+       target="_blank"
+       class="social-btn github-btn">
+        <i class="fa fa-github"></i> GitHub
+    </a>
+
+    <br><br>
+
+    <!-- RESUME DOWNLOAD -->
+
+
+    <a href="{{ url_for('static', filename='resume.pdf') }}" download class="action-btn">
+        📄 Download Resume
+    </a>
+
+    <br>
+
+<!-- COVER LETTER DOWNLOAD -->
+
+<a href="{{ url_for('static', filename='coverletter.pdf') }}" download class="action-btn">
+        📄 Download Cover Letter
+    </a>
+
+    <br>
+
+
+    <!-- EMAIL COPY BUTTON -->
+    <button class="action-btn email-btn" onclick="copyEmail()">
+        📧 Copy Email
+    </button>
+
+</div>
+
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="w3-main" style="margin-left:300px">
+
+<!-- HEADER -->
+<div class="w3-container" id="portfolio">
+<h1><b>My Works</b></h1>
+</div>
+
+<!-- PROJECTS (UNCHANGED) -->
+
+
+<div class="w3-row-padding">
+
+<div class="w3-third">
+<a href="https://utility-ai-tools-intern-project-sk0nys3tp.vercel.app" target="_blank">
+<div class="card">
+    <img src="{{ url_for('static', filename='AI.webp') }}" style="width:100%">
+    <div class="w3-container">
+        <h4>AI Tools Platform</h4>
+        <p>Built AI tools using APIs for automation.</p>
+    </div>
+</div>
+</a>
+</div>
+
+<div class="w3-third">
+<a href="{{ url_for('static', filename='DataInBriefJournal.pdf') }}" target="_blank">
+<div class="card">
+    <img src="{{ url_for('static', filename='fabrics.webp') }}" style="width:100%">
+    <div class="w3-container">
+        <h4>Fabric Defect Detection</h4>
+        <p>Published ML research paper.</p>
+    </div>
+</div>
+</a>
+</div>
+
+
+
+
+<div class="w3-third">
+<a href="https://www.facebook.com/AnythingArray/" target="_blank">
+<div class="card">
+    <img src="{{ url_for('static', filename='painting.jpg') }}" style="width:100%">
+    <div class="w3-container">
+        <h4>My Paintings</h4>
+        <p>Acrylic works</p>
+    </div>
+</div>
+</a>
+</div>
+
+
+</div>
+
+<!-- ABOUT -->
+<div class="w3-container" id="about">
+
+
+
+<h3><b>About Me</b></h3>
+<p>I am a Software Engineer with experience in web development and AI tools.</p>
+</div>
+
+
+<!-- WORK EXPERIENCE -->
+<div class="w3-container" id="experience">
+<h3><b>Work Experience</b></h3>
+
+<div class="w3-row-padding">
+
+  <!-- CARD 1 -->
+  <div class="w3-half">
+    <div class="card">
+      <div class="w3-container">
+        <h4>Junior Software Engineer</h4>
+        <p><b> East West Media Group Ltd</b> • Nov 2024-Dec 2025 </p>
+        <p>
+          Assist in developing new features and fixing bugs , Support testing, debugging, documentation , Collaborate with senior developers and follow coding standards and Learn new technologies and contribute to team projects.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="w3-half">
+    <div class="card">
+      <div class="w3-container">
+        <h4>AI Developer Intern</h4>
+        <p><b> Day Dream</b> • Jan 2024-Sep 2024 </p>
+        <p>
+          Developed AI-based tools for general use, APIs and web development, Collaborated on projects involving in-house AI models (LLM, Image, Audio) and worked with React and  JS for web applications.
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+<!-- SKILLS -->
+
+
+<div class="w3-container" id="skills">
+<h3><b>Skills</b></h3>
+
+<div class="skills-timeline">
+
+    <div class="skill-item left">
+        <div class="skill-content">
+            • JavaScript, PHP, Python and C++
+        </div>
+    </div>
+
+    <div class="skill-item right">
+        <div class="skill-content">
+            • React.js
+        </div>
+    </div>
+
+    <div class="skill-item left">
+        <div class="skill-content">
+            • MySQL
+        </div>
+    </div>
+
+    <div class="skill-item right">
+        <div class="skill-content">
+            • HTML, CSS, JavaScript
+        </div>
+    </div>
+
+    <div class="skill-item left">
+        <div class="skill-content">
+            • Communication, Teamwork, Problem-Solving, Time Management
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- EDUCATION -->
+<div class="w3-container" id="education">
+<h3><b>Education</b></h3>
+
+<div class="edu-container">
+
+  <div class="edu-card">
+    <div class="edu-year">2026 - 2027</div>
+    <div class="edu-content">
+      <h4>M.Sc Software Engineering</h4>
+      <p>Ontario Tech University</p>
+    </div>
+  </div>
+
+  
+  <div class="edu-card">
+    <div class="edu-year">2019 - 2024</div>
+    <div class="edu-content">
+      <h4>B.Sc Computer Science & Engineering</h4>
+      <p>Independent University, Bangladesh</p>
+    </div>
+  </div>
+
+  
+  <div class="edu-card">
+    <div class="edu-year">2017 - 2029</div>
+    <div class="edu-content">
+      <h4>A level</h4>
+      <p>British Council</p>
+    </div>
+  </div>
+
+  
+  <div class="edu-card">
+    <div class="edu-year">2016 - 2016</div>
+    <div class="edu-content">
+      <h4>O level</h4>
+      <p>Academia</p>
+    </div>
+  </div>
+
+
+</div>
+
+</div>
+
+<!-- CONTACT -->
+<div class="w3-container w3-grey" id="contact">
+<h3><b>Contact</b></h3>
+<p>Email: farzanaislamtarin@gmail.com</p>
+<p>3 Winter Gardens Trail, Toronto, M1C 3M8 </p>
+<p>Phone:  +1 647-962-4544</p>
+</div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// DARK MODE
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+}
+
+// COPY EMAIL
+function copyEmail() {
+    navigator.clipboard.writeText("farzanaislamtarin@gmail.com");
+    alert("Email copied!");
+}
+
+</script>
+
+</body>
+</html>
